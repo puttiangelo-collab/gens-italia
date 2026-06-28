@@ -723,6 +723,15 @@ var DEFS={
   pandemic:{title:"Pandemia",cat:"Shock Esterno",what:"Il COVID-19 causò in Italia -9% PIL nel 2020, con chiusure forzate e +30 punti di debito pubblico.",stats:[{l:"Impatto PIL (2020)",v:"-9%"},{l:"Costo misure sostegno",v:"€110 Mld"},{l:"Posti lavoro persi",v:"~900.000"},{l:"Aumento debito",v:"+30% PIL"}],impact:"Riduce il reddito di tutti gli agenti del 18%. Impatto devastante su turismo, ristorazione, commercio."},
   energy:{title:"Crisi Energetica",cat:"Shock Esterno",what:"Forte aumento dei prezzi dell'energia. L'Italia importa circa l'83% del suo fabbisogno energetico.",stats:[{l:"Dipendenza import",v:"83% del fabbisogno"},{l:"Picco bollette 2022",v:"+300%"},{l:"Peso energia su PIL",v:"~8%"},{l:"Rinnovabili 2024",v:"42% del mix"}],impact:"Riduce il reddito reale di tutti gli agenti del 7%. Colpisce di più le famiglie a basso reddito."},
   automation:{title:"Automazione Massiva",cat:"Shock Esterno",what:"Adozione su larga scala di robot e AI. Secondo l'OCSE, il 14% dei lavori è ad alto rischio entro il 2030.",stats:[{l:"Lavori a rischio Italia",v:"~3 milioni (14%)"},{l:"Settori più esposti",v:"Manifattura, logistica"},{l:"Timeline OCSE",v:"entro 2030"},{l:"Potenziale GDP boost",v:"+1-2% lungo periodo"}],impact:"Riduce le opportunità per agenti con lavori routinari. Aumenta la disuguaglianza. Beneficia i professionisti tech."}
+  ,pil_pc:{title:"PIL pro capite",cat:"Economia regionale",what:"Il Prodotto Interno Lordo pro capite misura il valore di tutti i beni e servizi prodotti in una regione diviso per il numero di abitanti. È l'indicatore principale della ricchezza produttiva di un territorio.",stats:[{l:"Media nazionale",v:"€29.000"},{l:"Massimo (TAA)",v:"€38.100"},{l:"Minimo (CAL)",v:"€17.500"},{l:"Divario Nord-Sud",v:"2.1×"}],impact:"Il PIL pro capite è influenzato da istruzione, infrastrutture, qualità delle istituzioni e tessuto produttivo locale."}
+,disoccupazione:{title:"Tasso di disoccupazione",cat:"Lavoro",what:"Percentuale della forza lavoro attiva che è senza lavoro e lo cerca attivamente. Non include chi ha smesso di cercarlo (disoccupati scoraggiati), quindi il dato reale è spesso più alto.",stats:[{l:"Media nazionale",v:"6.7%"},{l:"Nord",v:"~4.5%"},{l:"Sud",v:"~16%"},{l:"Giovanile Sud",v:"~32%"}],impact:"La disoccupazione strutturale al Sud è legata a carenze infrastrutturali, bassa industrializzazione e fuga di capitale umano."}
+,reddito_fam:{title:"Reddito familiare mediano",cat:"Economia familiare",what:"Il reddito netto annuo che divide le famiglie della regione in due metà uguali: il 50% guadagna di più, il 50% di meno. È più rappresentativo della media perché non viene distorto dai redditi molto alti.",stats:[{l:"Mediana nazionale",v:"€30.039/anno"},{l:"Massimo (TAA)",v:"€37.500"},{l:"Minimo (CAL)",v:"€16.800"},{l:"Fonte",v:"ISTAT 2024"}],impact:"Un reddito mediano basso indica che la maggioranza delle famiglie fatica ad arrivare a fine mese e ha meno capacità di risparmio e investimento."}
+,abbandono:{title:"Abbandono scolastico precoce",cat:"Istruzione",what:"Percentuale di giovani tra 18 e 24 anni che ha lasciato la scuola con al massimo la licenza media e non frequenta corsi di formazione. È un indicatore chiave di esclusione sociale.",stats:[{l:"Media nazionale 2024",v:"9.8%"},{l:"Obiettivo EU 2030",v:"9%"},{l:"Centro-Nord",v:"~7%"},{l:"Mezzogiorno",v:"~12.4%"}],impact:"L'abbandono scolastico riduce le opportunità lavorative future, alimenta la povertà generazionale e impoverisce il capitale umano del territorio."}
+,poverta:{title:"Indice di povertà relativa",cat:"Welfare",what:"Percentuale di famiglie con un reddito inferiore al 60% del reddito mediano nazionale. Misura la disuguaglianza economica e l'esclusione sociale relativa al contesto italiano.",stats:[{l:"Media nazionale",v:"~10%"},{l:"Calabria (max)",v:"26.8%"},{l:"Trentino (min)",v:"4.9%"},{l:"Famiglie coinvolte",v:"~2,6 milioni"}],impact:"La povertà relativa è concentrata al Sud e colpisce soprattutto famiglie numerose, giovani disoccupati e anziani soli con pensioni minime."}
+,emigrazione:{title:"Emigrazione netta",cat:"Demografia",what:"Differenza tra chi lascia la regione e chi vi arriva (saldo migratorio interno). Un valore negativo significa che più persone partono di quante arrivano. Il fenomeno colpisce soprattutto i giovani laureati.",stats:[{l:"Fuga cervelli Sud",v:"~100.000/anno"},{l:"Campania (max perdita)",v:"-28.400"},{l:"Lombardia (max arrivi)",v:"+12.400"},{l:"Trend 2010-2024",v:"accelerazione"}],impact:"L'emigrazione netta impoverisce il capitale umano delle regioni di partenza e crea pressione demografica e sui servizi nelle regioni di arrivo."}
+,sanita_pc:{title:"Spesa sanitaria pro capite",cat:"Welfare",what:"Quanto lo Stato spende per la salute di ogni cittadino nella regione, attraverso il Servizio Sanitario Nazionale. Include ospedali, medici di base, farmaci e prevenzione.",stats:[{l:"Media nazionale",v:"€1.720/ab."},{l:"Massimo (VDA)",v:"€2.680"},{l:"Minimo (CAL)",v:"€1.440"},{l:"Fonte",v:"Ministero Salute 2023"}],impact:"Una spesa pro capite più bassa si traduce in liste d'attesa più lunghe, carenza di medici e strutture, e peggiore qualità dell'assistenza."}
+,under25:{title:"Popolazione under 25",cat:"Demografia",what:"Percentuale di abitanti con meno di 25 anni. Indica la vitalità demografica di una regione e la futura forza lavoro disponibile.",stats:[{l:"Media nazionale",v:"~21%"},{l:"Campania (max)",v:"23%"},{l:"Liguria (min)",v:"18%"},{l:"Trend Italia",v:"in calo"}],impact:"Una popolazione giovane più numerosa sostiene il sistema pensionistico e la crescita, ma richiede investimenti in istruzione e lavoro."}
+,over65:{title:"Popolazione over 65",cat:"Demografia",what:"Percentuale di abitanti con più di 65 anni. Un valore alto indica una popolazione anziana che richiede maggiore spesa sanitaria e previdenziale.",stats:[{l:"Media nazionale",v:"~24%"},{l:"Liguria (max)",v:"30%"},{l:"Campania (min)",v:"20%"},{l:"Trend Italia",v:"in forte aumento"}],impact:"L'invecchiamento demografico aumenta la pressione su sanità e pensioni e riduce la produttività complessiva del sistema economico."}
 };
 
 var PROFILES=[
@@ -997,34 +1006,82 @@ function selectRegion(id){
   selReg=id;renderPanel(id);
 }
 function renderPanel(id){
-  var r=REGIONS[id];
+  var r=REGIONS[id],rr=REAL_REGIONS[id]||{};
   document.getElementById('rp-empty').style.display='none';
   document.getElementById('rp-content').style.display='block';
   document.getElementById('rp-name').textContent=r.name;
   document.getElementById('rp-cap').textContent='Capoluogo: '+r.cap+' · '+r.pop.toLocaleString('it')+' ab.';
   var ra=agents.filter(function(a){return a.region===id;});
   var avgH=ra.length?ra.reduce(function(s,a){return s+a.happy;},0)/ra.length:55;
-  var baseI=PROFILES.filter(function(p){return p.region===id&&p.bi>0;}).reduce(function(s,p,_,arr){return arr.length?s+p.bi/arr.length:s;},0)||r.gdppc/12;
+  var bi=PROFILES.filter(function(p){return p.region===id&&p.bi>0;});
+  var baseI=bi.length?bi.reduce(function(s,p){return s+p.bi;},0)/bi.length:r.gdppc/12;
   var avgI=ra.length?ra.reduce(function(s,a){return s+a.income;},0)/ra.length:baseI;
   var delta=baseI?(avgI-baseI)/baseI*100:0;
-  document.getElementById('rp-metrics').innerHTML=
-    '<div class="rpm"><div class="rpm-l">PIL pro capite</div><div class="rpm-v neu">€'+r.gdppc.toLocaleString('it')+'</div></div>'+
-    '<div class="rpm"><div class="rpm-l">Disoccupazione</div><div class="rpm-v '+(r.unemp>12?'neg':r.unemp>8?'warn':'pos')+'">'+r.unemp+'%</div></div>'+
-    '<div class="rpm"><div class="rpm-l">Under 25</div><div class="rpm-v neu">'+r.young+'%</div></div>'+
-    '<div class="rpm"><div class="rpm-l">Over 65</div><div class="rpm-v '+(r.elderly>27?'warn':'neu')+'">'+r.elderly+'%</div></div>'+
-    '<div class="rpm"><div class="rpm-l">Felicità agenti</div><div class="rpm-v '+(avgH>60?'pos':avgH>40?'warn':'neg')+'">'+Math.round(avgH)+'/100</div></div>'+
-    '<div class="rpm"><div class="rpm-l">Δ reddito</div><div class="rpm-v '+(delta>=0?'pos':'neg')+'">'+(delta>=0?'+':'')+delta.toFixed(1)+'%</div></div>';
+  var rd=REGIONAL_DATA[id]||{};
+
+  // Modalità realtà: pannello educativo completo
+  if(!SIM_MODE){
+    document.getElementById('rp-metrics').innerHTML=
+      rpMetric('PIL pro capite','€'+r.gdppc.toLocaleString('it'),r.gdppc>30000?'pos':r.gdppc>22000?'warn':'neg',rr.fonte||'ISTAT BES 2024','pil_pc')+
+      rpMetric('Disoccupazione',r.unemp+'%',r.unemp<6?'pos':r.unemp<12?'warn':'neg',rr.fonte||'ISTAT BES 2024','disoccupazione')+
+      rpMetric('Reddito familiare mediano','€'+(rd.reddito||'—').toLocaleString('it'),rd.reddito>28000?'pos':rd.reddito>20000?'warn':'neg',rd.fonte_reddito||'ISTAT 2024','reddito_fam')+
+      rpMetric('Abbandono scolastico',(rd.abbandono||'—')+'%',rd.abbandono<7?'pos':rd.abbandono<12?'warn':'neg',rd.fonte_abbandono||'ISTAT 2024','abbandono')+
+      rpMetric('Povertà relativa',(rd.poverta||'—')+'%',rd.poverta<8?'pos':rd.poverta<18?'warn':'neg',rd.fonte_poverta||'ISTAT 2024','poverta')+
+      rpMetric('Emigrazione netta',(rd.emigrazione>0?'+':'')+( rd.emigrazione||'—').toLocaleString('it'),rd.emigrazione>0?'pos':rd.emigrazione>-5000?'warn':'neg',rd.fonte_emigrazione||'ISTAT 2024','emigrazione')+
+      rpMetric('Spesa sanitaria p.c.','€'+(rd.sanita||'—').toLocaleString('it'),rd.sanita>1900?'pos':rd.sanita>1600?'warn':'neg',rd.fonte_sanita||'Min. Salute 2023','sanita_pc')+
+      rpMetric('Under 25',r.young+'%','neu','ISTAT BES 2024','under25')+
+      rpMetric('Over 65',r.elderly+'%',r.elderly>27?'warn':'neu','ISTAT BES 2024','over65');
+  } else {
+    // Modalità simulazione: pannello compatto con delta
+    document.getElementById('rp-metrics').innerHTML=
+      rpMetric('PIL pro capite','€'+r.gdppc.toLocaleString('it'),r.gdppc>30000?'pos':r.gdppc>22000?'warn':'neg',rr.fonte||'ISTAT','pil_pc')+
+      rpMetric('Disoccupazione',r.unemp+'%',r.unemp<6?'pos':r.unemp<12?'warn':'neg',rr.fonte||'ISTAT','disoccupazione')+
+      rpMetric('Under 25',r.young+'%','neu','ISTAT','under25')+
+      rpMetric('Over 65',r.elderly+'%',r.elderly>27?'warn':'neu','ISTAT','over65')+
+      rpMetric('Felicità agenti',Math.round(avgH)+'/100',avgH>60?'pos':avgH>40?'warn':'neg','Simulazione','felicita')+
+      rpMetric('Δ reddito policy',(delta>=0?'+':'')+delta.toFixed(1)+'%',delta>=0?'pos':'neg','Simulazione','delta_reddito');
+  }
+
   document.getElementById('rp-bars').innerHTML=
     bar('Agricoltura',r.sector.agri*6,'var(--acc)',r.sector.agri+'%')+
     bar('Industria',r.sector.industria*2,'#888',r.sector.industria+'%')+
-    bar('Servizi',r.sector.servizi,'#555',r.sector.servizi+'%')+
-    bar('Under 25',r.young*4,'#aaa',r.young+'%')+
-    bar('Over 65',r.elderly*3,'var(--yellow)',r.elderly+'%');
+    bar('Servizi',r.sector.servizi,'#555',r.sector.servizi+'%');
   document.getElementById('rp-agents').innerHTML=ra.length?ra.map(function(a){
     var d=a.income-a.bi;
     return '<div class="ac"><div class="ac-dot" style="background:'+COLORS[a.type]+'"></div><div style="flex:1"><div class="ac-name">'+a.n+'</div><div class="ac-job">'+a.job+' · '+a.age+'a</div></div><div style="text-align:right"><div class="ac-inc">€'+Math.round(a.income).toLocaleString('it')+'/m</div><div class="ac-d '+(d>5?'pos':d<-50?'neg':'z')+'">'+(d>5?'+€'+Math.round(d):d<-50?'−€'+Math.round(-d):'—')+'</div></div></div>';
-  }).join(''):'<div style="font-size:10px;color:var(--t3);padding:6px 0">Nessun agente nel campione per questa regione.</div>';
+  }).join(''):'<div style="font-size:10px;color:var(--t3);padding:6px 0">Nessun agente in campione.</div>';
 }
+
+  function rpMetric(label,val,cls,fonte,defKey){
+  return '<div class="rpm" onclick="showDef(\''+defKey+'\')" style="cursor:pointer">' +
+    '<div class="rpm-l">'+label+' <span class="info-icon">?</span></div>' +
+    '<div class="rpm-v '+cls+'">'+val+'</div>' +
+    '<div class="rpm-source">'+fonte+'</div></div>';
+}
+
+var REGIONAL_DATA={
+  VDA:{reddito:36200,abbandono:4.2,emigrazione:-180,poverta:4.8,sanita:2680,fonte_reddito:'ISTAT 2024',fonte_abbandono:'ISTAT 2024',fonte_emigrazione:'ISTAT AIRE 2024',fonte_poverta:'ISTAT 2024',fonte_sanita:'Min. Salute 2023'},
+  PIE:{reddito:29800,abbandono:8.1,emigrazione:-8200,poverta:7.9,sanita:1920,fonte_reddito:'ISTAT 2024',fonte_abbandono:'ISTAT 2024',fonte_emigrazione:'ISTAT AIRE 2024',fonte_poverta:'ISTAT 2024',fonte_sanita:'Min. Salute 2023'},
+  LIG:{reddito:28400,abbandono:9.8,emigrazione:-3100,poverta:7.2,sanita:2140,fonte_reddito:'ISTAT 2024',fonte_abbandono:'ISTAT 2024',fonte_emigrazione:'ISTAT AIRE 2024',fonte_poverta:'ISTAT 2024',fonte_sanita:'Min. Salute 2023'},
+  LOM:{reddito:34100,abbandono:6.8,emigrazione:12400,poverta:5.1,sanita:1980,fonte_reddito:'ISTAT 2024',fonte_abbandono:'ISTAT 2024',fonte_emigrazione:'ISTAT AIRE 2024',fonte_poverta:'ISTAT 2024',fonte_sanita:'Min. Salute 2023'},
+  TAA:{reddito:37500,abbandono:7.4,emigrazione:-600,poverta:4.9,sanita:2210,fonte_reddito:'ISTAT 2024',fonte_abbandono:'ISTAT 2024',fonte_emigrazione:'ISTAT AIRE 2024',fonte_poverta:'ISTAT 2024',fonte_sanita:'Min. Salute 2023'},
+  VEN:{reddito:31200,abbandono:5.2,emigrazione:-2800,poverta:5.2,sanita:1870,fonte_reddito:'ISTAT 2024',fonte_abbandono:'ISTAT 2024',fonte_emigrazione:'ISTAT AIRE 2024',fonte_poverta:'ISTAT 2024',fonte_sanita:'Min. Salute 2023'},
+  FVG:{reddito:30100,abbandono:6.1,emigrazione:-1200,poverta:5.8,sanita:2050,fonte_reddito:'ISTAT 2024',fonte_abbandono:'ISTAT 2024',fonte_emigrazione:'ISTAT AIRE 2024',fonte_poverta:'ISTAT 2024',fonte_sanita:'Min. Salute 2023'},
+  EMR:{reddito:34800,abbandono:5.8,emigrazione:4200,poverta:4.7,sanita:2020,fonte_reddito:'ISTAT 2024',fonte_abbandono:'ISTAT 2024',fonte_emigrazione:'ISTAT AIRE 2024',fonte_poverta:'ISTAT 2024',fonte_sanita:'Min. Salute 2023'},
+  TOS:{reddito:30200,abbandono:5.0,emigrazione:-1100,poverta:5.0,sanita:1960,fonte_reddito:'ISTAT 2024',fonte_abbandono:'ISTAT 2024',fonte_emigrazione:'ISTAT AIRE 2024',fonte_poverta:'ISTAT 2024',fonte_sanita:'Min. Salute 2023'},
+  MAR:{reddito:27100,abbandono:7.4,emigrazione:-2800,poverta:7.8,sanita:1810,fonte_reddito:'ISTAT 2024',fonte_abbandono:'ISTAT 2024',fonte_emigrazione:'ISTAT AIRE 2024',fonte_poverta:'ISTAT 2024',fonte_sanita:'Min. Salute 2023'},
+  UMB:{reddito:25800,abbandono:8.2,emigrazione:-3100,poverta:9.1,sanita:1790,fonte_reddito:'ISTAT 2024',fonte_abbandono:'ISTAT 2024',fonte_emigrazione:'ISTAT AIRE 2024',fonte_poverta:'ISTAT 2024',fonte_sanita:'Min. Salute 2023'},
+  LAZ:{reddito:29400,abbandono:9.4,emigrazione:-1800,poverta:10.2,sanita:2080,fonte_reddito:'ISTAT 2024',fonte_abbandono:'ISTAT 2024',fonte_emigrazione:'ISTAT AIRE 2024',fonte_poverta:'ISTAT 2024',fonte_sanita:'Min. Salute 2023'},
+  ABR:{reddito:24200,abbandono:9.8,emigrazione:-6200,poverta:11.4,sanita:1680,fonte_reddito:'ISTAT 2024',fonte_abbandono:'Svimez 2024',fonte_emigrazione:'ISTAT AIRE 2024',fonte_poverta:'ISTAT 2024',fonte_sanita:'Min. Salute 2023'},
+  MOL:{reddito:20100,abbandono:10.2,emigrazione:-4800,poverta:17.8,sanita:1620,fonte_reddito:'ISTAT 2024',fonte_abbandono:'Svimez 2024',fonte_emigrazione:'ISTAT AIRE 2024',fonte_poverta:'ISTAT 2024',fonte_sanita:'Min. Salute 2023'},
+  CAM:{reddito:17200,abbandono:13.8,emigrazione:-28400,poverta:21.2,sanita:1480,fonte_reddito:'ISTAT 2024',fonte_abbandono:'Svimez 2024',fonte_emigrazione:'ISTAT AIRE 2024',fonte_poverta:'ISTAT 2024',fonte_sanita:'Min. Salute 2023'},
+  PUG:{reddito:18900,abbandono:12.1,emigrazione:-18200,poverta:22.3,sanita:1520,fonte_reddito:'ISTAT 2024',fonte_abbandono:'Svimez 2024',fonte_emigrazione:'ISTAT AIRE 2024',fonte_poverta:'ISTAT 2024',fonte_sanita:'Min. Salute 2023'},
+  BAS:{reddito:19400,abbandono:11.4,emigrazione:-5800,poverta:18.6,sanita:1590,fonte_reddito:'ISTAT 2024',fonte_abbandono:'Svimez 2024',fonte_emigrazione:'ISTAT AIRE 2024',fonte_poverta:'ISTAT 2024',fonte_sanita:'Min. Salute 2023'},
+  CAL:{reddito:16800,abbandono:14.2,emigrazione:-22100,poverta:26.8,sanita:1440,fonte_reddito:'ISTAT 2024',fonte_abbandono:'Svimez 2024',fonte_emigrazione:'ISTAT AIRE 2024',fonte_poverta:'ISTAT 2024',fonte_sanita:'Min. Salute 2023'},
+  SIC:{reddito:17100,abbandono:15.2,emigrazione:-24800,poverta:24.1,sanita:1510,fonte_reddito:'ISTAT 2024',fonte_abbandono:'Svimez 2024',fonte_emigrazione:'ISTAT AIRE 2024',fonte_poverta:'ISTAT 2024',fonte_sanita:'Min. Salute 2023'},
+  SAR:{reddito:19800,abbandono:14.5,emigrazione:-12400,poverta:17.2,sanita:1640,fonte_reddito:'ISTAT 2024',fonte_abbandono:'Svimez 2024',fonte_emigrazione:'ISTAT AIRE 2024',fonte_poverta:'ISTAT 2024',fonte_sanita:'Min. Salute 2023'}
+};
+  
 function bar(label,pct,color,val){
   return '<div class="brow"><span class="blbl">'+label+'</span><div class="btrack"><div class="bfill" style="width:'+Math.min(100,pct)+'%;background:'+color+'"></div></div><span class="bval">'+val+'</span></div>';
 }
