@@ -1021,43 +1021,27 @@ function renderPanel(id){
 
   // Modalità realtà: pannello educativo completo
   if(!SIM_MODE){
+  var rd=REGIONAL_DATA[id]||{};
+  if(!SIM_MODE){
     document.getElementById('rp-metrics').innerHTML=
       rpMetric('PIL pro capite','€'+r.gdppc.toLocaleString('it'),r.gdppc>30000?'pos':r.gdppc>22000?'warn':'neg',rr.fonte||'ISTAT BES 2024','pil_pc')+
       rpMetric('Disoccupazione',r.unemp+'%',r.unemp<6?'pos':r.unemp<12?'warn':'neg',rr.fonte||'ISTAT BES 2024','disoccupazione')+
-      rpMetric('Reddito familiare mediano','€'+(rd.reddito||'—').toLocaleString('it'),rd.reddito>28000?'pos':rd.reddito>20000?'warn':'neg',rd.fonte_reddito||'ISTAT 2024','reddito_fam')+
-      rpMetric('Abbandono scolastico',(rd.abbandono||'—')+'%',rd.abbandono<7?'pos':rd.abbandono<12?'warn':'neg',rd.fonte_abbandono||'ISTAT 2024','abbandono')+
-      rpMetric('Povertà relativa',(rd.poverta||'—')+'%',rd.poverta<8?'pos':rd.poverta<18?'warn':'neg',rd.fonte_poverta||'ISTAT 2024','poverta')+
-      rpMetric('Emigrazione netta',(rd.emigrazione>0?'+':'')+( rd.emigrazione||'—').toLocaleString('it'),rd.emigrazione>0?'pos':rd.emigrazione>-5000?'warn':'neg',rd.fonte_emigrazione||'ISTAT 2024','emigrazione')+
-      rpMetric('Spesa sanitaria p.c.','€'+(rd.sanita||'—').toLocaleString('it'),rd.sanita>1900?'pos':rd.sanita>1600?'warn':'neg',rd.fonte_sanita||'Min. Salute 2023','sanita_pc')+
+      rpMetric('Reddito mediano','€'+(rd.reddito||0).toLocaleString('it'),rd.reddito>28000?'pos':rd.reddito>20000?'warn':'neg',rd.fonte_reddito||'ISTAT 2024','reddito_fam')+
+      rpMetric('Abbandono scolastico',(rd.abbandono||0)+'%',rd.abbandono<7?'pos':rd.abbandono<12?'warn':'neg',rd.fonte_abbandono||'ISTAT 2024','abbandono')+
+      rpMetric('Povertà relativa',(rd.poverta||0)+'%',rd.poverta<8?'pos':rd.poverta<18?'warn':'neg',rd.fonte_poverta||'ISTAT 2024','poverta')+
+      rpMetric('Emigrazione netta',(rd.emigrazione>0?'+':'')+( rd.emigrazione||0).toLocaleString('it'),rd.emigrazione>0?'pos':rd.emigrazione>-5000?'warn':'neg',rd.fonte_emigrazione||'ISTAT 2024','emigrazione')+
+      rpMetric('Spesa sanitaria p.c.','€'+(rd.sanita||0).toLocaleString('it'),rd.sanita>1900?'pos':rd.sanita>1600?'warn':'neg',rd.fonte_sanita||'Min. Salute 2023','sanita_pc')+
       rpMetric('Under 25',r.young+'%','neu','ISTAT BES 2024','under25')+
       rpMetric('Over 65',r.elderly+'%',r.elderly>27?'warn':'neu','ISTAT BES 2024','over65');
   } else {
-    // Modalità simulazione: pannello compatto con delta
     document.getElementById('rp-metrics').innerHTML=
       rpMetric('PIL pro capite','€'+r.gdppc.toLocaleString('it'),r.gdppc>30000?'pos':r.gdppc>22000?'warn':'neg',rr.fonte||'ISTAT','pil_pc')+
       rpMetric('Disoccupazione',r.unemp+'%',r.unemp<6?'pos':r.unemp<12?'warn':'neg',rr.fonte||'ISTAT','disoccupazione')+
       rpMetric('Under 25',r.young+'%','neu','ISTAT','under25')+
       rpMetric('Over 65',r.elderly+'%',r.elderly>27?'warn':'neu','ISTAT','over65')+
       rpMetric('Felicità agenti',Math.round(avgH)+'/100',avgH>60?'pos':avgH>40?'warn':'neg','Simulazione','felicita')+
-      rpMetric('Δ reddito policy',(delta>=0?'+':'')+delta.toFixed(1)+'%',delta>=0?'pos':'neg','Simulazione','delta_reddito');
+      rpMetric('Δ reddito',(delta>=0?'+':'')+delta.toFixed(1)+'%',delta>=0?'pos':'neg','Simulazione','delta_reddito');
   }
-
-  document.getElementById('rp-bars').innerHTML=
-    bar('Agricoltura',r.sector.agri*6,'var(--acc)',r.sector.agri+'%')+
-    bar('Industria',r.sector.industria*2,'#888',r.sector.industria+'%')+
-    bar('Servizi',r.sector.servizi,'#555',r.sector.servizi+'%');
-  document.getElementById('rp-agents').innerHTML=ra.length?ra.map(function(a){
-    var d=a.income-a.bi;
-    return '<div class="ac"><div class="ac-dot" style="background:'+COLORS[a.type]+'"></div><div style="flex:1"><div class="ac-name">'+a.n+'</div><div class="ac-job">'+a.job+' · '+a.age+'a</div></div><div style="text-align:right"><div class="ac-inc">€'+Math.round(a.income).toLocaleString('it')+'/m</div><div class="ac-d '+(d>5?'pos':d<-50?'neg':'z')+'">'+(d>5?'+€'+Math.round(d):d<-50?'−€'+Math.round(-d):'—')+'</div></div></div>';
-  }).join(''):'<div style="font-size:10px;color:var(--t3);padding:6px 0">Nessun agente in campione.</div>';
-}
-
-  function rpMetric(label,val,cls,fonte,defKey){
-  return '<div class="rpm" onclick="showDef(\''+defKey+'\')" style="cursor:pointer">' +
-    '<div class="rpm-l">'+label+' <span class="info-icon">?</span></div>' +
-    '<div class="rpm-v '+cls+'">'+val+'</div>' +
-    '<div class="rpm-source">'+fonte+'</div></div>';
-}
 
 var REGIONAL_DATA={
   VDA:{reddito:36200,abbandono:4.2,emigrazione:-180,poverta:4.8,sanita:2680,fonte_reddito:'ISTAT 2024',fonte_abbandono:'ISTAT 2024',fonte_emigrazione:'ISTAT AIRE 2024',fonte_poverta:'ISTAT 2024',fonte_sanita:'Min. Salute 2023'},
