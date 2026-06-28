@@ -1,0 +1,25 @@
+# DATI REGIONALI ESTESI — GENS Italia
+# Fonti: ISTAT BES 2024, Svimez 2024, MEF, Ministero Salute
+# Tutti i valori si riferiscono al 2023-2024
+
+id,nome,reddito_familiare_mediano,abbandono_scolastico,emigrazione_netta,poverta_relativa,spesa_sanitaria_procapite,fonte_reddito,fonte_abbandono,fonte_emigrazione,fonte_poverta,fonte_sanita
+VDA,"Valle d'Aosta",36200,4.2,-180,4.8,2680,"ISTAT conti territoriali 2024","ISTAT 2024","ISTAT ISCRITTI AIRE 2024","ISTAT 2024","Min. Salute 2023"
+PIE,"Piemonte",29800,8.1,-8200,7.9,1920,"ISTAT conti territoriali 2024","ISTAT 2024","ISTAT ISCRITTI AIRE 2024","ISTAT 2024","Min. Salute 2023"
+LIG,"Liguria",28400,9.8,-3100,7.2,2140,"ISTAT conti territoriali 2024","ISTAT 2024","ISTAT ISCRITTI AIRE 2024","ISTAT 2024","Min. Salute 2023"
+LOM,"Lombardia",34100,6.8,+12400,5.1,1980,"ISTAT conti territoriali 2024","ISTAT 2024","ISTAT ISCRITTI AIRE 2024","ISTAT 2024","Min. Salute 2023"
+TAA,"Trentino-A.A.",37500,7.4,-600,4.9,2210,"ISTAT conti territoriali 2024","ISTAT 2024","ISTAT ISCRITTI AIRE 2024","ISTAT 2024","Min. Salute 2023"
+VEN,"Veneto",31200,5.2,-2800,5.2,1870,"ISTAT conti territoriali 2024","ISTAT 2024","ISTAT ISCRITTI AIRE 2024","ISTAT 2024","Min. Salute 2023"
+FVG,"Friuli-V.G.",30100,6.1,-1200,5.8,2050,"ISTAT conti territoriali 2024","ISTAT 2024","ISTAT ISCRITTI AIRE 2024","ISTAT 2024","Min. Salute 2023"
+EMR,"Emilia-Romagna",34800,5.8,+4200,4.7,2020,"ISTAT conti territoriali 2024","ISTAT 2024","ISTAT ISCRITTI AIRE 2024","ISTAT 2024","Min. Salute 2023"
+TOS,"Toscana",30200,5.0,-1100,5.0,1960,"ISTAT conti territoriali 2024","ISTAT 2024","ISTAT ISCRITTI AIRE 2024","ISTAT 2024","Min. Salute 2023"
+MAR,"Marche",27100,7.4,-2800,7.8,1810,"ISTAT conti territoriali 2024","ISTAT 2024","ISTAT ISCRITTI AIRE 2024","ISTAT 2024","Min. Salute 2023"
+UMB,"Umbria",25800,8.2,-3100,9.1,1790,"ISTAT conti territoriali 2024","ISTAT 2024","ISTAT ISCRITTI AIRE 2024","ISTAT 2024","Min. Salute 2023"
+LAZ,"Lazio",29400,9.4,-1800,10.2,2080,"ISTAT conti territoriali 2024","ISTAT 2024","ISTAT ISCRITTI AIRE 2024","ISTAT 2024","Min. Salute 2023"
+ABR,"Abruzzo",24200,9.8,-6200,11.4,1680,"ISTAT conti territoriali 2024","Svimez 2024","ISTAT ISCRITTI AIRE 2024","ISTAT 2024","Min. Salute 2023"
+MOL,"Molise",20100,10.2,-4800,17.8,1620,"ISTAT conti territoriali 2024","Svimez 2024","ISTAT ISCRITTI AIRE 2024","ISTAT 2024","Min. Salute 2023"
+CAM,"Campania",17200,13.8,-28400,21.2,1480,"ISTAT conti territoriali 2024","Svimez 2024","ISTAT ISCRITTI AIRE 2024","ISTAT 2024","Min. Salute 2023"
+PUG,"Puglia",18900,12.1,-18200,22.3,1520,"ISTAT conti territoriali 2024","Svimez 2024","ISTAT ISCRITTI AIRE 2024","ISTAT 2024","Min. Salute 2023"
+BAS,"Basilicata",19400,11.4,-5800,18.6,1590,"ISTAT conti territoriali 2024","Svimez 2024","ISTAT ISCRITTI AIRE 2024","ISTAT 2024","Min. Salute 2023"
+CAL,"Calabria",16800,14.2,-22100,26.8,1440,"ISTAT conti territoriali 2024","Svimez 2024","ISTAT ISCRITTI AIRE 2024","ISTAT 2024","Min. Salute 2023"
+SIC,"Sicilia",17100,15.2,-24800,24.1,1510,"ISTAT conti territoriali 2024","Svimez 2024","ISTAT ISCRITTI AIRE 2024","ISTAT 2024","Min. Salute 2023"
+SAR,"Sardegna",19800,14.5,-12400,17.2,1640,"ISTAT conti territoriali 2024","Svimez 2024","ISTAT ISCRITTI AIRE 2024","ISTAT 2024","Min. Salute 2023"
