@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gens — Italia</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<nav>
+  <div class="logo">GEN<em>S</em> · Italia</div>
+  <div class="ntabs">
+    <div class="ntab on" data-tab="map">Mappa</div>
+    <div class="ntab" data-tab="sim">Simulazione</div>
+    <div class="ntab" data-tab="rep">Report</div>
+  </div>
+  <div class="nav-r">
+    <div class="sdot" id="sdot"></div>
+    <span class="slbl" id="sim-year-label">2025 — Gen</span>
+    <button class="pause-btn" id="pause-btn">⏸ Pausa</button>
+    <select class="spd" id="speed-select">
+      <option value="1">1×</option>
+      <option value="2">2×</option>
+      <option value="4" selected>4×</option>
+      <option value="8">8×</option>
+    </select>
+  </div>
+</nav>
+
+<div class="scenario-bar">
+  <span class="scenario-label">✦ Crea scenario</span>
+  <input type="text" class="scenario-input" id="scenario-input" placeholder="Es: aumenta la natalità del 20% · crisi economica al Sud · taglia le tasse per i precari" />
+  <button class="scenario-btn" id="scenario-btn">Applica →</button>
+  <span class="scenario-feedback" id="scenario-feedback"></span>
+</div>
+
+<!-- MAPPA (default view) -->
+<div class="layout" id="layout-map">
+  <!-- LEFT PANEL -->
+  <aside class="pl" id="left-panel"></aside>
+
+  <!-- CENTER MAP -->
+  <div class="cw" id="cw">
+    <svg id="map-svg" viewBox="10 10 500 710" xmlns="http://www.w3.org/2000/svg"></svg>
+    <div class="density-layer" id="density-layer"></div>
+    <div class="maptip hid" id="maptip"></div>
+    <div class="ticker"><div class="ti" id="ti"></div></div>
+  </div>
+
+  <!-- RIGHT PANEL -->
+  <aside class="pr" id="right-panel"></aside>
+</div>
+
+<!-- SIMULAZIONE TAB -->
+<div id="layout-sim" style="display:none;flex:1;overflow-y:auto;padding:28px 36px;background:var(--bg)">
+  <div id="sim-content"></div>
+</div>
+
+<!-- REPORT TAB -->
+<div id="layout-rep" style="display:none;flex:1;overflow-y:auto;padding:28px 36px;background:var(--bg)">
+  <div id="rep-content"></div>
+</div>
+
+<!-- DEFINITION MODAL -->
+<div class="def-overlay" id="def-overlay">
+  <div class="def-modal">
+    <div class="def-head">
+      <div>
+        <div class="def-title" id="def-title">—</div>
+        <div class="def-category" id="def-cat">—</div>
+      </div>
+      <button class="def-close" id="def-close">✕</button>
+    </div>
+    <div class="def-body">
+      <div class="def-what" id="def-what"></div>
+      <div class="def-stats" id="def-stats"></div>
+      <div class="def-impact">
+        <div class="def-impact-t">Impatto nella simulazione</div>
+        <div class="def-impact-v" id="def-impact"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="state.js"></script>
+<script src="engine.js"></script>
+<script src="renderer.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>
